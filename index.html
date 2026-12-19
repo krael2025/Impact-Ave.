@@ -173,6 +173,7 @@ textarea{min-height:110px;resize:vertical}
 .two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:14px}
 #sent{display:none;font-size:14px;color:var(--soft)}
 button:disabled{opacity:.6;cursor:wait}
+.fnote{font-size:13px;color:var(--soft)}
 @media(max-width:860px){.cgrid,.two{grid-template-columns:minmax(0,1fr)}}
 
 footer{color-scheme:light;background:#f9f4ed;color:#4a5470;padding:48px 0 30px;font-size:15px}
@@ -312,10 +313,11 @@ footer .logo{margin-bottom:12px}
    <p class="lead">Fill in the form with the problem you'd most like to solve. Expect a reply within a day or two on how AI tools can help.</p>
   </div>
   <form id="f" novalidate>
-   <div class="two"><label>Name<input id="nm" autocomplete="name" placeholder="Your name"></label><label>Company<input id="co" autocomplete="organization" placeholder="Company name"></label></div>
+   <div class="two"><label>Name<input id="nm" autocomplete="name" placeholder="Your name"></label><label>Company<input id="co" required autocomplete="organization" placeholder="Company name"></label></div>
    <label>Work email<input id="em" type="email" autocomplete="email" placeholder="you@company.com"></label>
    <label>What would you like help with?<select id="nd"><option>Sales and lead follow-up</option><option>Customer service</option><option>Operations, calls and bookings</option><option>Finance and invoices</option><option>Hiring</option><option>Marketing</option><option>Procurement and stock</option><option>Internal help desk</option><option>A tailored solution</option><option>Not sure yet</option></select></label>
    <label>Your biggest problem<textarea id="ms" placeholder="For example: more enquiries arrive than the team can answer quickly."></textarea></label>
+   <p class="fnote">This form is for businesses interested in AI tools. Sales pitches and service offers will not receive a reply.</p>
    <button class="btn pri" type="submit" id="sb">Send message</button>
    <input type="text" id="hp" name="_honey" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px;opacity:0">
    <p id="sent" role="status"></p>
@@ -380,17 +382,22 @@ mb.addEventListener('click',()=>{const o=nav.classList.toggle('open');mb.setAttr
 nav.addEventListener('click',e=>{if(e.target.tagName==='A'){nav.classList.remove('open');mb.setAttribute('aria-expanded',false)}});
 document.querySelectorAll('[data-pick]').forEach(a=>a.addEventListener('click',()=>{document.getElementById('nd').value=a.dataset.pick}));
 const f=document.getElementById('f'),out=document.getElementById('sent'),sb=document.getElementById('sb');
-const to=['admin','impactave.io'].join('@');
+const to=['admin','impactave.io'].join('@'),t0=Date.now();
+const pitch=['seo services','backlink','guest post','link building','rank your website','rank on google','first page of google','web design services','app development services','our agency','our company offers','we are a leading','i came across your website','lead generation services','digital marketing services','white label','investment opportunity','loan offer'];
 const say=(t,ok)=>{out.textContent=t;out.style.display='block';out.style.color=ok?'':'#c62828'};
 f.addEventListener('submit',async e=>{e.preventDefault();
  const v=id=>document.getElementById(id).value.trim();
  if(v('hp'))return;
- if(!v('nm')||!v('em')||!v('ms')){say('Please add your name, work email and a short description of the problem.');return}
+ if(Date.now()-t0<4000){say('Please wait a moment and try again.');return}
+ if(!v('nm')||!v('co')||!v('em')||!v('ms')){say('Please add your name, company, work email and a short description of the problem.');return}
+ if(v('ms').length<20){say('Please add a little more detail about the problem you would like to solve.');return}
+ const lc=(v('ms')+' '+v('co')).toLowerCase();
+ if(pitch.some(w=>lc.includes(w))){say('This form is for businesses interested in AI tools. Sales pitches and service offers will not receive a reply.');return}
  if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(v('em'))){say('Please check your email address.');return}
  sb.disabled=true;sb.textContent='Sending...';
  try{
   const r=await fetch('https://formsubmit.co/ajax/'+to,{method:'POST',headers:{'Content-Type':'application/json',Accept:'application/json'},
-   body:JSON.stringify({name:v('nm'),company:v('co'),email:v('em'),interest:v('nd'),message:v('ms'),_subject:'New enquiry from impactave.io',_replyto:v('em'),_template:'table'})});
+   body:JSON.stringify({name:v('nm'),company:v('co'),email:v('em'),interest:v('nd'),message:v('ms'),_subject:'New enquiry from impactave.io',_replyto:v('em'),_template:'table',_honey:v('hp'),_blacklist:pitch.join(', ')})});
   const j=await r.json().catch(()=>({}));
   if(r.ok&&String(j.success)!=='false'){f.reset();say('Thank you. Your message has been sent, and you can expect a reply within a day or two.',true)}
   else throw 0;
