@@ -52,11 +52,9 @@ nav a{text-decoration:none;color:var(--soft)}nav a:hover{color:var(--ink)}
 .hero{background:var(--blue);color:#fff;padding:64px 0 0;overflow:hidden}
 .hgrid{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:40px;align-items:end}
 .hero p.lead{color:#dfe7ff}
-.hero .btns{display:flex;flex-wrap:wrap;gap:12px;margin-top:28px}
+.hero .btns{display:flex;flex-wrap:wrap;gap:12px;margin:28px 0 64px}
 .hero .btn.pri{background:#fff;color:var(--blue)}.hero .btn.pri:hover{background:#e8eeff}
 .hero .btn.sec{color:#fff}
-.facts{display:flex;flex-wrap:wrap;gap:8px 22px;margin:30px 0 64px;font-size:14px;color:#dfe7ff}
-.facts span::before{content:"";display:inline-block;width:7px;height:7px;border-radius:50%;background:var(--coral);margin-right:8px;vertical-align:middle}
 .stage{position:relative;height:440px}
 .browser{position:absolute;left:0;right:40px;bottom:-20px;height:320px;background:#fff;border-radius:16px 16px 0 0;box-shadow:0 30px 60px #0a1a5c55;color:#0c1222;overflow:hidden}
 .browser .top{height:34px;background:#eef2fb;display:flex;gap:6px;align-items:center;padding:0 12px}
@@ -188,7 +186,7 @@ footer .logo{margin-bottom:12px}
 .dash .r:first-of-type{margin-top:12px}
 .dash .r b{font-size:12px;padding:3px 9px;border-radius:999px;background:#e6f6ee;color:#137a50}
 .dash .r b.w{background:#eef2fb;color:#2459f2}
-@media(max-width:860px){.dash{right:170px}}@media(max-width:600px){.dash{display:none}.phone{left:50%;right:auto;transform:translateX(-50%)}}
+@media(max-width:860px){.dash{right:170px}.hero .btns{margin-bottom:36px}}@media(max-width:600px){.stage{height:auto;display:flex;flex-direction:column;align-items:center}.dash{position:relative;top:auto;left:auto;right:auto;width:100%}.phone{position:relative;right:auto;bottom:auto;margin:-24px 0 -30px;height:300px}}
 .pains{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px 28px;margin-top:36px}
 .pain{display:flex;gap:12px;align-items:flex-start;padding:16px 0;border-top:1px solid var(--line)}
 .pain::before{content:"";flex:none;width:10px;height:10px;border-radius:50%;background:var(--coral);margin-top:8px}
@@ -222,7 +220,6 @@ footer .logo{margin-bottom:12px}
    <h1>AI tools that take the routine work off your team.</h1>
    <p class="lead">Impact Ave. specialises in putting AI agents to work for businesses. From choosing the right first task to getting your team up and running, every step is guided by people who know this space.</p>
    <div class="btns"><a class="btn pri" href="#contact">Start a conversation</a><a class="btn sec" href="#problems">See what it solves</a></div>
-   <div class="facts"><span>Ready-to-use AI tools</span><span>Tailored solutions on request</span><span>Support after go-live</span></div>
   </div>
   <div class="stage" aria-hidden="true">
    <div class="dash"><h4>Today's activity</h4><small>Sample view</small>
