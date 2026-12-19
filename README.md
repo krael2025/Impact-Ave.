@@ -7,7 +7,7 @@ One-page static site served at impactave.io (deployed by Vercel from the `main` 
 - `logo.png`: the Impact Ave. logo used in the header and footer.
 
 ## Contact form
-The form sends each enquiry by email through FormSubmit (formsubmit.co), with no server code.
+The form posts each enquiry to FormSubmit (formsubmit.co), which emails it on, with no server code. After sending, visitors return to the page with a thank-you message.
 FormSubmit asks the receiving inbox to confirm once: the first enquiry triggers an "Activate form" email, and messages are delivered after that link is clicked.
 
 ## Editing

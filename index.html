@@ -394,16 +394,16 @@ f.addEventListener('submit',async e=>{e.preventDefault();
  if(pitch.some(w=>lc.includes(w))){f.reset();say(okMsg,true);return}
  if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(v('em'))){say('Please check your email address.');return}
  sb.disabled=true;sb.textContent='Sending...';
- try{
-  const r=await fetch('https://formsubmit.co/ajax/'+to,{method:'POST',headers:{'Content-Type':'application/json',Accept:'application/json'},
-   body:JSON.stringify({name:v('nm'),company:v('co'),email:v('em'),interest:v('nd'),message:v('ms'),_subject:'New enquiry from impactave.io',_replyto:v('em'),_template:'table',_honey:v('hp'),_blacklist:pitch.join(', ')})});
-  const j=await r.json().catch(()=>({}));
-  if(r.ok&&String(j.success)!=='false'){f.reset();say(okMsg,true)}
-  else if(/activat/i.test(j.message||'')){say('The form is waiting for its one-time activation. Please try again later.')}
-  else throw 0;
- }catch(_){say('Sorry, the message could not be sent just now. Please try again in a few minutes.')}
- sb.disabled=false;sb.textContent='Send message';
+ const names={nm:'name',co:'company',em:'email',nd:'interest',ms:'message',hp:'_honey'};
+ for(const k in names)document.getElementById(k).name=names[k];
+ const add=(n,val)=>{const x=document.createElement('input');x.type='hidden';x.name=n;x.value=val;f.appendChild(x)};
+ add('_subject','New enquiry from impactave.io');add('_template','table');add('_captcha','false');
+ add('_next',location.origin+location.pathname+'#thanks');add('_blacklist',pitch.join(', '));
+ f.method='POST';f.action='https://formsubmit.co/'+to;
+ HTMLFormElement.prototype.submit.call(f);
+ setTimeout(()=>{sb.disabled=false;sb.textContent='Send message'},15000);
 });
+if(location.hash==='#thanks'){say(okMsg,true);document.getElementById('contact').scrollIntoView();history.replaceState(null,'',location.pathname)}
 }
 </script>
 </body>
