@@ -402,6 +402,7 @@ f.addEventListener('submit',async e=>{e.preventDefault();
    body:JSON.stringify({name:v('nm'),company:v('co'),email:v('em'),interest:v('nd'),message:v('ms'),_subject:'New enquiry from impactave.io',_replyto:v('em'),_template:'table',_honey:v('hp'),_blacklist:pitch.join(', ')})});
   const j=await r.json().catch(()=>({}));
   if(r.ok&&String(j.success)!=='false'){f.reset();say(okMsg,true)}
+  else if(/activat/i.test(j.message||'')){say('The form is waiting for its one-time activation. Please try again later.')}
   else throw 0;
  }catch(_){say('Sorry, the message could not be sent just now. Please try again in a few minutes.')}
  sb.disabled=false;sb.textContent='Send message';
